@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RoyalX - Gaming World</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090909;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#111;padding:20px;
+ display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #b58b36;
+}
+.logo{font-size:27px;font-weight:bold;color:#e6bd62}
+button{
+ background:linear-gradient(135deg,#f4d27a,#a87924);
+ border:0;padding:12px 20px;border-radius:8px;
+ font-weight:bold;cursor:pointer;
+}
+.hero{text-align:center;padding:65px 15px}
+.hero h1{font-size:44px;color:#f3cb70}
+.hero p{color:#bbb}
+.coins{
+ background:#191919;padding:18px;
+ border-radius:12px;display:inline-block;
+ color:#f3cb70;margin:15px;
+}
+.games{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:15px;padding:18px;
+}
+.game{
+ background:#181818;border:1px solid #55421f;
+ border-radius:14px;padding:25px 10px;
+ text-align:center;
+}
+.game .emoji{font-size:40px}
+.game h3{color:#e9c36b}
+.result{color:#f3cb70;font-size:20px;margin:20px}
+footer{text-align:center;padding:25px;color:#777}
+@media(max-width:400px){
+ .hero h1{font-size:34px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">👑 ROYALX</div>
+ <button onclick="showRules()">ABOUT</button>
+</header>
+
+<section class="hero">
+ <h1>WELCOME TO ROYALX</h1>
+ <p>Enter The World Of Gaming & Entertainment</p>
+ <div class="coins">DEMO POINTS: <span id="coins">1000</span></div>
+ <p>Free Play • Demo Games • Entertainment</p>
+</section>
+
+<h2 style="text-align:center;color:#e9c36b">
+ EXPLORE GAMES
+</h2>
+
+<section class="games">
+ <div class="game">
+  <div class="emoji">🎰</div>
+  <h3>Lucky Slots</h3>
+  <button onclick="slots()">PLAY DEMO</button>
+ </div>
+ <div class="game">
+  <div class="emoji">🎲</div>
+  <h3>Dice Game</h3>
+  <button onclick="dice()">PLAY DEMO</button>
+ </div>
+ <div class="game">
+  <div class="emoji">🃏</div>
+  <h3>Card Fun</h3>
+  <button onclick="cards()">PLAY DEMO</button>
+ </div>
+ <div class="game">
+  <div class="emoji">🎯</div>
+  <h3>Lucky Number</h3>
+  <button onclick="numberGame()">PLAY DEMO</button>
+ </div>
+</section>
+
+<div class="result" id="result" style="text-align:center">
+ YOUR GAME RESULT WILL APPEAR HERE
+</div>
+
+<footer>
+ ROYALX © 2026 | DEMO ENTERTAINMENT ONLY
+ <p>Demo points have no cash value. No deposits or withdrawals.</p>
+</footer>
+
+<script>
+let points=1000;
+
+function update(){
+ document.getElementById("coins").innerText=points;
+}
+
+function slots(){
+ let a=["🍒","🍋","💎","7️⃣"];
+ let x=a[Math.floor(Math.random()*4)];
+ let y=a[Math.floor(Math.random()*4)];
+ let z=a[Math.floor(Math.random()*4)];
+ document.getElementById("result").innerText=
+ x+" | "+y+" | "+z+" - Demo Spin!";
+}
+
+function dice(){
+ let a=Math.floor(Math.random()*6)+1;
+ let b=Math.floor(Math.random()*6)+1;
+ document.getElementById("result").innerText=
+ "Dice: "+a+" + "+b+" = "+(a+b);
+}
+
+function cards(){
+ let a=Math.floor(Math.random()*13)+1;
+ document.getElementById("result").innerText=
+ "Your Demo Card: "+a;
+}
+
+function numberGame(){
+ let a=Math.floor(Math.random()*100)+1;
+ document.getElementById("result").innerText=
+ "Your Lucky Number: "+a;
+}
+
+function showRules(){
+ alert("Welcome to RoyalX! This is a free-play demo platform. No real money gaming.");
+}
+</script>
+</body>
+</html>
